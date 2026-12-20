@@ -916,8 +916,10 @@ legend {
   visibility: hidden;
   transition: visibility 0.45s;
 }
+/* inherit, không phải visible: trang đang ẩn thì ô này phải ẩn theo */
 .party.is-open .party-inner {
-  visibility: visible;
+  visibility: inherit;
+  transition: none;
 }
 .stepper {
   display: flex;
