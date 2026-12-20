@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c8978c" />
+    <title>%TITLE%</title>
+    <meta name="description" content="%DESCRIPTION%" />
+    <meta name="robots" content="noindex" />
+    <!--OG-->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="loader" role="status">
+      <p class="loader-names"><span class="sr-only">Đang mở thiệp</span></p>
+    </div>
+
+    <svg class="defs" aria-hidden="true">
+      <symbol id="net-tich" viewBox="0 0 32 32">
+        <path d="M5 17.5c2.6 2 4.6 4.6 6.4 8C15 16.5 20.5 9 29 2.5" pathLength="1" />
+      </symbol>
+    </svg>
+
+    <main id="deck">
+      <!-- 1. Thiệp 3D -->
+      <section class="page page-card" id="p-thiep" aria-label="Thiệp cưới">
+        <canvas id="card-canvas" aria-hidden="true"></canvas>
+        <div class="card-flat">
+          <h1><span data-t="coDau"></span> &amp; <span data-t="chuRe"></span></h1>
+          <p class="pre" data-t="loiChaoThiep"></p>
+        </div>
+        <button type="button" class="turn turn-card" data-next>
+          <span id="card-hint">Cuộn để mở thiệp</span>
+        </button>
+      </section>
+
+      <!-- 2. Ảnh cưới -->
+      <section class="page page-photo" id="p-anh" aria-labelledby="h-anh">
+        <picture>
+          <source id="hero-portrait" media="(max-aspect-ratio: 4/5)" />
+          <img id="hero-photo" alt="" />
+        </picture>
+        <div class="scroll">
+          <div class="photo-text">
+            <h2 id="h-anh" class="names" tabindex="-1">
+              <span data-t="coDau"></span> <i>&amp;</i> <span data-t="chuRe"></span>
+            </h2>
+            <div class="photo-words">
+              <p class="lead pre" data-t="loiChaoAnh"></p>
+              <p class="pre" data-t="loiBietOn"></p>
+            </div>
+            <button type="button" class="turn" data-next>Cuộn để xem chuyện của chúng mình</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Câu chuyện: tiêu đề và nền đứng yên, các thẻ kỷ niệm trồi lên lướt qua -->
+      <section class="page page-story" id="p-chuyen" aria-labelledby="h-chuyen">
+        <div class="scenes" id="scenes" aria-hidden="true"></div>
+        <canvas class="spray spray-bl" data-spray="rose" data-seed="7" aria-hidden="true"></canvas>
+        <canvas class="spray spray-tr" data-spray="rose" data-seed="21" aria-hidden="true"></canvas>
+        <svg class="vine vine-left" aria-hidden="true"></svg>
+        <svg class="vine vine-right" aria-hidden="true"></svg>
+        <h2 id="h-chuyen" class="story-title" tabindex="-1"><span>Chuyện của</span> <b>chúng mình</b></h2>
+        <div class="scroll story" id="story" tabindex="0" role="region" aria-label="Chuyện của chúng mình, cuộn để đọc">
+          <ol id="milestones"></ol>
+          <div class="story-end">
+            <button type="button" class="turn" data-next>Cuộn tiếp để mở lời mời</button>
+          </div>
+        </div>
+        <p class="story-hint" aria-hidden="true">Cuộn để đọc chuyện chúng mình</p>
+        <div class="story-progress" aria-hidden="true"><span></span></div>
+        <div class="scroll-shadow at-top" aria-hidden="true"></div>
+        <div class="scroll-shadow at-bottom" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4. Lời mời -->
+      <section class="page page-invite" id="p-moi" aria-labelledby="h-moi">
+        <canvas class="spray spray-bl" data-spray="wine" data-seed="7" aria-hidden="true"></canvas>
+        <canvas class="spray spray-tr" data-spray="wine" data-seed="21" aria-hidden="true"></canvas>
+        <div class="scroll">
+          <form class="sheet" id="form-moi" novalidate>
+            <h2 id="h-moi" tabindex="-1">Trân trọng kính mời</h2>
+            <div class="name-line">
+              <input id="ten" name="ten" type="text" maxlength="60" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="err-ten" />
+              <label for="ten">Viết tên của bạn vào đây</label>
+              <p class="error" id="err-ten" role="alert"></p>
+            </div>
+            <p class="invite-text pre" data-t="loiMoi"></p>
+            <fieldset aria-describedby="err-ben">
+              <legend>Bạn là bạn của ai?</legend>
+              <div class="ticks ticks-row">
+                <label class="tick">
+                  <input type="radio" name="ben" value="coDau" />
+                  <span class="box"><svg aria-hidden="true"><use href="#net-tich" /></svg></span>
+                  <span class="tick-text">Bạn của cô dâu <small data-t="coDau"></small></span>
+                </label>
+                <label class="tick">
+                  <input type="radio" name="ben" value="chuRe" />
+                  <span class="box"><svg aria-hidden="true"><use href="#net-tich" /></svg></span>
+                  <span class="tick-text">Bạn của chú rể <small data-t="chuRe"></small></span>
+                </label>
+              </div>
+              <p class="error" id="err-ben" role="alert"></p>
+            </fieldset>
+            <button type="submit" class="button">Tiếp tục</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. Hồi âm -->
+      <section class="page page-reply" id="p-hoiAm" aria-labelledby="h-hoiAm">
+        <canvas class="spray spray-tr" data-spray="rose" data-seed="7" aria-hidden="true"></canvas>
+        <div class="scroll">
+          <form class="sheet sheet-left" id="form-hoiAm" novalidate>
+            <h2 id="h-hoiAm" tabindex="-1">
+              <span data-guest="{ten}"></span> ơi, bạn đến chung vui cùng chúng mình chứ?
+            </h2>
+            <p class="when" data-date="long"></p>
+            <fieldset aria-describedby="err-thamDu">
+              <legend class="sr-only">Bạn có đến được không?</legend>
+              <div class="ticks">
+                <label class="tick">
+                  <input type="radio" name="thamDu" value="co" />
+                  <span class="box"><svg aria-hidden="true"><use href="#net-tich" /></svg></span>
+                  <span class="tick-text">Mình sẽ đến</span>
+                </label>
+                <div class="party" id="party">
+                  <div class="party-inner">
+                    <span id="party-label">Bạn đi mấy người, tính cả bạn?</span>
+                    <div class="stepper" role="group" aria-labelledby="party-label">
+                      <button type="button" data-step="-1" aria-label="Bớt một người">−</button>
+                      <output id="soNguoi" aria-live="polite">1</output>
+                      <button type="button" data-step="1" aria-label="Thêm một người">+</button>
+                    </div>
+                  </div>
+                </div>
+                <label class="tick">
+                  <input type="radio" name="thamDu" value="khong" />
+                  <span class="box"><svg aria-hidden="true"><use href="#net-tich" /></svg></span>
+                  <span class="tick-text">Tiếc quá, mình không đi được</span>
+                </label>
+              </div>
+              <p class="error" id="err-thamDu" role="alert"></p>
+            </fieldset>
+            <button type="submit" class="button"><span class="button-label">Gửi câu trả lời</span></button>
+            <p class="error" id="err-gui" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Thời gian, địa điểm -->
+      <section class="page page-detail" id="p-chiTiet" aria-labelledby="h-chiTiet">
+        <div class="scroll">
+          <div class="detail">
+            <div class="detail-main">
+              <h2 id="h-chiTiet" tabindex="-1">Cảm ơn <span data-guest="{ten}"></span>!</h2>
+              <p class="pre" data-guest-key="camOnDen"></p>
+              <div class="date-block">
+                <p class="date-parts">
+                  <span data-date="weekday"></span><b data-date="day"></b><span data-date="month"></span>
+                </p>
+                <p class="date-raw" data-date="raw"></p>
+                <p class="date-more"><span data-date="time"></span><span data-t="amLich"></span></p>
+              </div>
+            </div>
+            <div class="detail-place">
+              <a class="map" data-map-link target="_blank" rel="noopener" aria-label="Mở bản đồ trên Google Maps">
+                <iframe id="map" title="Bản đồ nơi tổ chức tiệc cưới" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </a>
+              <div class="place-row">
+                <div>
+                  <h3 data-t="diaDiem"></h3>
+                  <p class="pre" data-t="diaChi"></p>
+                </div>
+                <a class="button" data-directions target="_blank" rel="noopener">Chỉ đường</a>
+              </div>
+            </div>
+            <div class="detail-nav">
+              <button type="button" class="turn" data-next>Cuộn tiếp để gửi lời chúc</button>
+              <button type="button" class="quiet" data-prev>Đổi câu trả lời</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Không đến được -->
+      <section class="page page-farewell" id="p-tamBiet" aria-labelledby="h-tamBiet">
+        <canvas class="spray spray-br" data-spray="blush" data-seed="7" aria-hidden="true"></canvas>
+        <div class="scroll">
+          <div class="sheet sheet-left">
+            <h2 id="h-tamBiet" tabindex="-1">Hẹn <span data-guest="{ten}"></span> dịp khác nhé</h2>
+            <p class="pre" data-guest-key="camOnVang"></p>
+            <div data-wish></div>
+            <button type="button" class="quiet" data-prev>Đổi câu trả lời</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Hẹn gặp -->
+      <section class="page page-meet" id="p-henGap" aria-labelledby="h-henGap">
+        <canvas class="spray spray-bl" data-spray="wine" data-seed="7" aria-hidden="true"></canvas>
+        <div class="scroll">
+          <div class="meet">
+            <div class="meet-date">
+              <h2 id="h-henGap" tabindex="-1">Hẹn gặp <span data-guest="{ten}"></span></h2>
+              <p class="big-date" data-date="dots"></p>
+              <p class="countdown" data-date="countdown"></p>
+            </div>
+            <div class="meet-wish">
+              <p class="pre" data-guest-key="loiHen"></p>
+              <div data-wish></div>
+              <button type="button" class="quiet" data-prev>Xem lại thời gian, địa điểm</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dùng lúc lật trang: mặt sau tờ giấy, vệt sáng trên tờ đang lật, bóng đổ lên tờ bên dưới -->
+      <div class="flip-back" aria-hidden="true"><canvas class="spray spray-bl" data-spray="blush" data-seed="7"></canvas></div>
+      <div class="flip-sheen" aria-hidden="true"></div>
+      <div class="flip-shadow" aria-hidden="true"></div>
+    </main>
+
+    <p id="demo-note" hidden>Bản thử, chưa lưu câu trả lời</p>
+
+    <template id="wish-template">
+      <form class="wish" novalidate>
+        <label>
+          <span>Lời chúc của bạn</span>
+          <textarea name="loiChuc" rows="4" maxlength="1000"></textarea>
+        </label>
+        <p class="error" role="alert"></p>
+        <button type="submit" class="button"><span class="button-label">Gửi lời chúc</span></button>
+      </form>
+      <div class="wish-done" hidden>
+        <p class="wish-thanks" tabindex="-1"></p>
+        <blockquote class="pre"></blockquote>
+        <button type="button" class="quiet">Sửa lời chúc</button>
+      </div>
+    </template>
+  </body>
+</html>
